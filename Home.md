@@ -26,7 +26,11 @@ Implementação da inserção e pesquisa usando encadeamento utilizando C++:
 
 **Inserção**:
 
+![](https://lh4.googleusercontent.com/XUDc5uLgzVxE2UT-DebN1QC-w66ojdoVAgvbDUGP0K4qgc2LobjxvNjHGqgA92PboPd0QdCbd4Xo210VjyRj6oz2pvh8QQwfQP3OzQGrgLsvLI31md-07a6hIWysPzCdKokIA7rt)
+
 **Pesquisa:**
+
+![](https://lh5.googleusercontent.com/BIwflkbCJl4zUy1a1dsWnxhPEZMEfdZqDJ7QpwgbRI_tqILcRlU3bAqAhHHdbZZb_78HrlDKL5RbuIc7XDld7HHu4HoaiBBoeetRO7qf310q0XvH63iYZzbWqlqzUiB1PNggihAj)
 
 A parte da implementação da lista encadeada e de todo resto pode ser encontrada [aqui](https://github.com/Rekran/T1-ED-Spellchecker/tree/master/Chaining).
 
