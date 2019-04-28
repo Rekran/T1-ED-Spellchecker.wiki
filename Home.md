@@ -24,11 +24,11 @@ O custo de inserção é sempre contínuo pois basta definir o valor de hash e d
 
 Implementação da inserção e pesquisa usando encadeamento utilizando C++:
 
-A parte da implementação da lista encadeada pode ser encontrada [aqui](https://github.com/Rekran/T1-ED-Spellchecker/tree/master/Chaining).
+**Inserção**:
 
-Inserção:
+**Pesquisa:**
 
-Pesquisa:
+A parte da implementação da lista encadeada e de todo resto pode ser encontrada [aqui](https://github.com/Rekran/T1-ED-Spellchecker/tree/master/Chaining).
 
 Usando o código acima para carregar o dicionário cedido pelo professor e checar um total de palavras variando a quantidade de buckets e contando apenas o tempo que levou para pesquisar as palavras os resultados foram os seguintes:
 ![](https://lh4.googleusercontent.com/RawtRZHepc5VidpFpixGL6DhSvawSPU9sOxDux7FZSRanunKCuiCb8uJ6turvKN3zC9SpbbjvjLlEufsyx97zQF7NKsp7p_wkNieo6-_)
