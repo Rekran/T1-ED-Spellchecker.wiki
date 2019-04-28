@@ -7,7 +7,7 @@ Uma função de hash tem como objetivo transformar o que vai ser guardado em um 
 
 Observe a implementação dela abaixo:
 
-![](https://lh5.googleusercontent.com/4pKJkjt-X6WbS_dlhqfbU9JPwyYH5Hq-9fNb5LjR7x-Vezb759plfGcmKO4JgJcS2pBvC0WjJ3dJpCBzGmnE1C90JJbV6rIWbgRaFvCc)
+![](https://lh5.googleusercontent.com/4pKJkjt-X6WbS_dlhqfbU9JPwyYH5Hq-9fNb5LjR7x-Vezb759plfGcmKO4JgJcS2pBvC0WjJ3dJpCBzGmnE1C90JJbV6rIWbgRaFvCc)[Figura 1]
 
 # Problema Gerado
 
@@ -18,9 +18,60 @@ Quando vamos inserir um novo elemento na nossa tabela depois de calcularmos o va
 
 Encadeamento é uma das maneiras mais simples de resolução de colisão. Com esse tratamento cada elemento da tabela de hash é uma lista encadeada. Para inserir um item na tabela basta inserir esse item na lista encadeada específica caso tenha colisão todos esses itens ficaram na mesma lista. Na hora de pesquisar basta ir na lista correspondente daquele item e olhar se ele está lá ou não.
 
+![](https://lh6.googleusercontent.com/1QunzKIJ6gllzbfyh99nw0y05SrE7CDVhcDzOiCwyEk0tCUZ4oQCHtm_RnsRbcFmPBDz4RxGhd7cdBPRVR_JXb-5LVAPlaF1VgRC1l8)[Figura 2]
+
 O custo de inserção é sempre contínuo pois basta definir o valor de hash e dar um prepend neste item na lista, já o custo de pesquisa varia com a função de hash utilizada, se ele distribui bem ou não os itens, e com a quantidade de buckets. Se tivermos uma boa função de hash a pesquisa terá uma tempo de O(M/N)  onde M é a quantidade de itens inseridos, N é a quantidade de buckets. 
 
 Implementação da inserção e pesquisa usando encadeamento utilizando C++:
+
+Implementação da inserção e pesquisa usando encadeamento utilizando C++:
+
+A parte da implementação da lista encadeada pode ser encontrada [aqui](https://github.com/Rekran/T1-ED-Spellchecker/tree/master/Chaining).
+
+a inserção fica assim:
+
+e a pesquisa assim:
+
+Usando o código acima para carregar o dicionário cedido pelo professor e checar um total de palavras variando a quantidade de buckets e contando apenas o tempo que levou para pesquisar as palavras os resultados foram os seguintes:
+![](https://lh4.googleusercontent.com/RawtRZHepc5VidpFpixGL6DhSvawSPU9sOxDux7FZSRanunKCuiCb8uJ6turvKN3zC9SpbbjvjLlEufsyx97zQF7NKsp7p_wkNieo6-_)
+
+No eixo x temos a quantidade de buckets e no eixo y temos o tempo em milisegundos.
+
+Como podemos ver com o gráfico depois de  aproximadamente **1600 buckets** o tempo de pesquisa começa a estabilizar por volta de **500 ms** ,isso porque a função de hash é muito boa e espalha bem as palavras nos buckets.  
+
+Linear probing 
+
+O endereçamento aberto linear é uma técnica de tratamento de colisões onde todos os itens são guardados em um array porém caso haja uma colisão o valor de hash desse item irá antes do mod ser incrementado de um em um até que o índice se refira a um  bucket vazio, e na hora da pesquisa a mesma coisa depois de calcular o valor de hash e tirar o mod se aquela posição for uma posição ocupada e não for aquele item terá que ser feito o incremento do mesmo jeito e comparar até achar aquele item e confirmar que ele está lá ou achar um bucket vazio e assim confirmar que o item não está nessa tabela.
+
+Matematicamente a fórmula que define próximo índice ficaria assim:
+
+![](https://lh6.googleusercontent.com/bpSHhoSSdB6X4j8OsSdcTnNdsHjQuCEwmbYcTsTxfsnlxUIO36fI8CCnRVVriCFGwiP7oO502btyUJVwIayn_7vZqMZQnFryrhtlE-AJs-EICCr4qGX_DHjMcPLc-UhjaHAG8g_X)
+
+Exemplo de inserção usando linear probing:
+
+![](https://lh6.googleusercontent.com/r4uW4jQlcQ81r3Ykd8vKvdD8AFalK-YmkPEcYVl4HnTIkXj2EDr8PT9_cl3kcd0OIJE3h1a2v89JEXBfokaeiWRVapG1FpdJLzZ3zk4CYymgGWCxzPYyGE3wZiEtmqK0V66Lu0TE)
+
+Para a utilização desse modo de tratamento de colisão o número de itens a serem inseridos nesta tabela tem que ser menor ou igual ou número de buckets
+
+Quanto ao custo da inserção e da pesquisa não dá para atribuir um valor pois seria constante caso não tenha nenhuma colisão ,mas como é difícil não ocorrer colisões o custo passa a ser uma probabilidade de alguém tá ocupando ou não o bucket correspondente daquele item e os seus subsequentes.
+
+Implementação da inserção e pesquisa usando linear probing usando C++:
+
+# Quadratic probing
+
+O quadratic probing tem basicamente o mesmo funcionamento do Linear probing, mas agora o incremento é feito não mais de um em um e sim com  o quadrado do próximo valor de incremento.
+
+Neste caso a fórmula que define o valor da próxima índice fica assim:
+
+![](https://lh5.googleusercontent.com/VzAwzd6iZ-LAbo9FMLYyXrHdcc9Se-6U8u0tDP1kyWQrOTkJAl2QOUhxL91GXryYlfa25XZ3BoARR3LmwGEBZ2xiwoE9A929KK7PY8OyGzJKHyLahLoGGqUHIvksoIpG18hVswjS)
+
+Exemplo de inserção usando quadratic probing:
+
+![](https://lh4.googleusercontent.com/e2PL5v4G0Qq70xvZgT5SWF3BrvdoOwIcgva8FAbHz04nJqrSITSc9XME1G31GuKgGXYGNYM7DgZcz9jzi9v38tqA1dygF7c9EajJvqI7O-mCN7KnVVgrkl3Wo_nINY-Ez5M4S9j6)
+
+Quanto ao custo ,é mesma coisa da linear probing também não existe um custo estabelecido e sim uma probabilidade do próximo índice está ocupado ou não.
+
+Implementação da inserção e pesquisa usando quadratic probing usando C++:
 
 
 
