@@ -28,9 +28,9 @@ Implementação da inserção e pesquisa usando encadeamento utilizando C++:
 
 A parte da implementação da lista encadeada pode ser encontrada [aqui](https://github.com/Rekran/T1-ED-Spellchecker/tree/master/Chaining).
 
-a inserção fica assim:
+Inserção:
 
-e a pesquisa assim:
+Pesquisa:
 
 Usando o código acima para carregar o dicionário cedido pelo professor e checar um total de palavras variando a quantidade de buckets e contando apenas o tempo que levou para pesquisar as palavras os resultados foram os seguintes:
 ![](https://lh4.googleusercontent.com/RawtRZHepc5VidpFpixGL6DhSvawSPU9sOxDux7FZSRanunKCuiCb8uJ6turvKN3zC9SpbbjvjLlEufsyx97zQF7NKsp7p_wkNieo6-_)
@@ -39,7 +39,7 @@ No eixo x temos a quantidade de buckets e no eixo y temos o tempo em milisegundo
 
 Como podemos ver com o gráfico depois de  aproximadamente **1600 buckets** o tempo de pesquisa começa a estabilizar por volta de **500 ms** ,isso porque a função de hash é muito boa e espalha bem as palavras nos buckets.  
 
-Linear probing 
+# Linear probing 
 
 O endereçamento aberto linear é uma técnica de tratamento de colisões onde todos os itens são guardados em um array porém caso haja uma colisão o valor de hash desse item irá antes do mod ser incrementado de um em um até que o índice se refira a um  bucket vazio, e na hora da pesquisa a mesma coisa depois de calcular o valor de hash e tirar o mod se aquela posição for uma posição ocupada e não for aquele item terá que ser feito o incremento do mesmo jeito e comparar até achar aquele item e confirmar que ele está lá ou achar um bucket vazio e assim confirmar que o item não está nessa tabela.
 
@@ -57,6 +57,16 @@ Quanto ao custo da inserção e da pesquisa não dá para atribuir um valor pois
 
 Implementação da inserção e pesquisa usando linear probing usando C++:
 
+Inserção:
+
+![](https://lh3.googleusercontent.com/kMyEWjiWWYcAfa5l6nvJPH6PMOv9CNMN6qmCihmN15VBhz6GQoye0u9GjpBdYrFxMoNsFh61jTF8RxukPDDa1lkBG4vnh67RhZrBB0Xy9Ie6wDs7GKw1PZMLbyqtHRfQBlDtKSEz)
+
+Pesquisa:
+
+![](https://lh6.googleusercontent.com/o3enkxODr1fiuwUkM1fTti30Nwwrbe6tso6ov-trMDmrgI_9rV2iGKJu7PJbjZqykUpG32XY2tXOLLAJ-abfK42x7ot1xWQX2Ew9Ouca)
+
+Todo o resto da implementação pode ser encontrado [aqui](https://github.com/Rekran/T1-ED-Spellchecker/tree/master/Linear-Probing).
+
 # Quadratic probing
 
 O quadratic probing tem basicamente o mesmo funcionamento do Linear probing, mas agora o incremento é feito não mais de um em um e sim com  o quadrado do próximo valor de incremento.
@@ -73,6 +83,12 @@ Quanto ao custo ,é mesma coisa da linear probing também não existe um custo e
 
 Implementação da inserção e pesquisa usando quadratic probing usando C++:
 
+**Inserção:**
 
+![](https://lh5.googleusercontent.com/cPJWotC9rLjdcFznaZErLqKnoRzrpG9xZ1eJwsRRX8-nY90AYEZE4F_jvHf1uHxAg2MdUWqDKaVlejfZIkZqmujjNAR9hAszkI6ckuOzr_X9zHBs6vvfpG5dlsV-JEvK8Dk1LtJd)
 
+**Pesquisa:**
 
+![](https://lh6.googleusercontent.com/DZR09UTT4z_LdAFAKJS3l-UzPurmdd4REGYrbfqHwhce_kBzmGf99phHh7D3WsRDRQIyHrQ4LZuZjnUeJz0sxzJ-Ck3dHo6uNupDRkO-14VtePUijFtbpC2koV5JjWTGvad6_bDG)
+
+Todo o resto da implementação pode ser encontrado [aqui](https://github.com/Rekran/T1-ED-Spellchecker/tree/master/Quadratic-Probing).
