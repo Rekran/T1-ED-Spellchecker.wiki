@@ -24,8 +24,6 @@ O custo de inserção é sempre contínuo pois basta definir o valor de hash e d
 
 Implementação da inserção e pesquisa usando encadeamento utilizando C++:
 
-Implementação da inserção e pesquisa usando encadeamento utilizando C++:
-
 A parte da implementação da lista encadeada pode ser encontrada [aqui](https://github.com/Rekran/T1-ED-Spellchecker/tree/master/Chaining).
 
 Inserção:
@@ -39,7 +37,7 @@ No eixo x temos a quantidade de buckets e no eixo y temos o tempo em milisegundo
 
 Como podemos ver com o gráfico depois de  aproximadamente **1600 buckets** o tempo de pesquisa começa a estabilizar por volta de **500 ms** ,isso porque a função de hash é muito boa e espalha bem as palavras nos buckets.  
 
-# Linear probing 
+### Linear probing 
 
 O endereçamento aberto linear é uma técnica de tratamento de colisões onde todos os itens são guardados em um array porém caso haja uma colisão o valor de hash desse item irá antes do mod ser incrementado de um em um até que o índice se refira a um  bucket vazio, e na hora da pesquisa a mesma coisa depois de calcular o valor de hash e tirar o mod se aquela posição for uma posição ocupada e não for aquele item terá que ser feito o incremento do mesmo jeito e comparar até achar aquele item e confirmar que ele está lá ou achar um bucket vazio e assim confirmar que o item não está nessa tabela.
 
@@ -57,17 +55,21 @@ Quanto ao custo da inserção e da pesquisa não dá para atribuir um valor pois
 
 Implementação da inserção e pesquisa usando linear probing usando C++:
 
-Inserção:
+**Inserção:**
 
 ![](https://lh3.googleusercontent.com/kMyEWjiWWYcAfa5l6nvJPH6PMOv9CNMN6qmCihmN15VBhz6GQoye0u9GjpBdYrFxMoNsFh61jTF8RxukPDDa1lkBG4vnh67RhZrBB0Xy9Ie6wDs7GKw1PZMLbyqtHRfQBlDtKSEz)
 
-Pesquisa:
+**Pesquisa:**
 
 ![](https://lh6.googleusercontent.com/o3enkxODr1fiuwUkM1fTti30Nwwrbe6tso6ov-trMDmrgI_9rV2iGKJu7PJbjZqykUpG32XY2tXOLLAJ-abfK42x7ot1xWQX2Ew9Ouca)
 
 Todo o resto da implementação pode ser encontrado [aqui](https://github.com/Rekran/T1-ED-Spellchecker/tree/master/Linear-Probing).
 
-# Quadratic probing
+Utilizando o dicionário cedido pelo professor que tem aproximadamente **308 mil palavras** no código apresentado ,comparando a constituição brasileira o resultado foi o seguinte:
+
+ Utilizando **310 mil buckets** é necessário **34000 ms** e o tempo estabiliza com **370 mil buckets** com um tempo de **29 ms**.
+
+### Quadratic probing
 
 O quadratic probing tem basicamente o mesmo funcionamento do Linear probing, mas agora o incremento é feito não mais de um em um e sim com  o quadrado do próximo valor de incremento.
 
@@ -92,3 +94,13 @@ Implementação da inserção e pesquisa usando quadratic probing usando C++:
 ![](https://lh6.googleusercontent.com/DZR09UTT4z_LdAFAKJS3l-UzPurmdd4REGYrbfqHwhce_kBzmGf99phHh7D3WsRDRQIyHrQ4LZuZjnUeJz0sxzJ-Ck3dHo6uNupDRkO-14VtePUijFtbpC2koV5JjWTGvad6_bDG)
 
 Todo o resto da implementação pode ser encontrado [aqui](https://github.com/Rekran/T1-ED-Spellchecker/tree/master/Quadratic-Probing).
+
+Utilizando o mesmo dicionário do **linear** para comparar o mesmo texto com o quadratic resultado foi o seguinte:
+
+Utilizando **310 mil buckets **é necessário **312 ms** , para atingir  o resultado onde o  linear é estabilizado que é de **29 ms** são necessários apenas  **340 buckets**,já o quadratic estabiliza por volta do de **370 mil buckets** com um tempo de **18 ms**.
+
+Comparando a **quadratic** com a **linear** em relação ao tempo de pesquisa em função do número de buckets temos o seguinte resultado:
+
+![](https://lh5.googleusercontent.com/gb5-Th8hbwjUm7sXrIqH2dqSi2Nn94m7eowfirVbaFXcQZYywE0SCkk8vHVJzQt1IStRwcNju78TbktL8FyB6TNWJ1bx8rZZI2vODz2vW0Wc3vGiLJmnGCwClM04rqmQ5rFV8os2)
+
+como podemos ver a **quadratic** é bem superior a **linear** começando mais rápida e permanecendo assim com o aumento do número de buckets.
