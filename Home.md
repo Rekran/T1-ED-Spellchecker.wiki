@@ -7,11 +7,9 @@ Uma função de hash tem como objetivo transformar o que vai ser guardado em um 
 
 Observe a implementação dela abaixo:
 
-![](https://lh5.googleusercontent.com/4pKJkjt-X6WbS_dlhqfbU9JPwyYH5Hq-9fNb5LjR7x-Vezb759plfGcmKO4JgJcS2pBvC0WjJ3dJpCBzGmnE1C90JJbV6rIWbgRaFvCc)
+![](https://lh3.googleusercontent.com/7NrrG1GQ-oz1SECaJ-66aeOjRu7DIq832O0r191YiYHwH3cXRGW04V49EGCRAjC_QSBgIutGDbYasPyBQ8zIyR8ijUNCBfdxHOHkp14a)
 
-# Problema Gerado
-
-Quando vamos inserir um novo elemento na nossa tabela depois de calcularmos o valor de hash para definir o local onde esse elemento vai ficar tiramos o mod (resto da divisão inteira)desse valor de hash de acordo com a quantidade de buckets que a nossa tabela tem por mais que nossa função de hash seja boa, como temos um número limitado de buckets dependendo da quantidade de itens que queremos inserir quase sempre vai gerar colisões ,ou seja, itens caindo no mesmo bucket, para tratarmos essas colisões temos várias maneiras.
+Quando vamos inserir um novo elemento na nossa tabela depois de calcularmos o valor de hash para definir o local onde esse elemento vai ficar tiramos o mod (resto da divisão inteira)do valor de hash de acordo com a quantidade de buckets que a nossa tabela tem, por mais que nossa função de hash seja boa, por temos um número limitado de buckets dependendo da quantidade de itens que queremos inserir quase sempre vai gerar colisões ,ou seja, itens caindo no mesmo bucket, para tratarmos essas colisões temos várias maneiras.
 
 # Tratamento de colisão
 ### Encadeamento (chaining)
@@ -107,6 +105,14 @@ Comparando a **quadratic** com a **linear** em relação ao tempo de pesquisa em
 
 ![](https://lh5.googleusercontent.com/gb5-Th8hbwjUm7sXrIqH2dqSi2Nn94m7eowfirVbaFXcQZYywE0SCkk8vHVJzQt1IStRwcNju78TbktL8FyB6TNWJ1bx8rZZI2vODz2vW0Wc3vGiLJmnGCwClM04rqmQ5rFV8os2)
 
-como podemos ver a **quadratic** é bem superior a **linear** começando mais rápida e permanecendo assim com o aumento do número de buckets.
+como podemos ver pelo e pelos números apresentados a **quadratic** é bem superior a **linear** começando mais rápida e permanecendo assim com o aumento do número de buckets.
 
 ## Referências:
+
+
+[Linear probing(wikipedia)](https://en.wikipedia.org/wiki/Linear_probing)
+
+[Quadratic probing(wikipedia)](https://en.wikipedia.org/wiki/Quadratic_probing)
+
+[Hashing Introduction](https://www.geeksforgeeks.org/hashing-set-1-introduction/)
+
