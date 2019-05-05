@@ -16,7 +16,7 @@ Quando vamos inserir um novo elemento na nossa tabela depois de calcularmos o va
 
 Encadeamento é uma das maneiras mais simples de resolução de colisão. Com esse tratamento cada elemento da tabela de hash é uma lista encadeada. Para inserir um item na tabela basta inserir esse item na lista encadeada específica caso tenha colisão todos esses itens ficaram na mesma lista. Na hora de pesquisar basta ir na lista correspondente daquele item e olhar se ele está lá ou não.
 
-![](https://lh6.googleusercontent.com/HGp04n7i20JE0FuhBh3EPnmXRbb2367jnOFWAkCiiWjAPheB-nQJbTy6m8RRNxkPRohUOUIK63hvdg6nx9NDSIaMsAbV2mQfhREiXl87)
+![](https://lh5.googleusercontent.com/P2E_XumQuneTz5wIrbiQLsNYCFy16YUWRPU_9p-YXSp_Qgc-awNqErHIqbOs4Fv2QS1EaNib2xVyWUHG6AYfUUpH4Dy4iaVu8T9x_kg)
 
 O custo de inserção é sempre contínuo pois basta definir o valor de hash e dar um prepend neste item na lista, já o custo de pesquisa varia com a função de hash utilizada, se ele distribui bem ou não os itens, e com a quantidade de buckets. Se tivermos uma boa função de hash a pesquisa terá uma tempo de O(M/N)  onde M é a quantidade de itens inseridos, N é a quantidade de buckets. 
 
@@ -33,7 +33,8 @@ Implementação da inserção e pesquisa usando encadeamento utilizando C++:
 A parte da implementação da lista encadeada e de todo resto pode ser encontrada [aqui](https://github.com/Rekran/T1-ED-Spellchecker/tree/master/Chaining).
 
 Usando o código acima para carregar o dicionário cedido pelo professor e checar um total de palavras variando a quantidade de buckets e contando apenas o tempo que levou para pesquisar as palavras os resultados foram os seguintes:
-![](https://lh4.googleusercontent.com/RawtRZHepc5VidpFpixGL6DhSvawSPU9sOxDux7FZSRanunKCuiCb8uJ6turvKN3zC9SpbbjvjLlEufsyx97zQF7NKsp7p_wkNieo6-_)
+
+![](https://lh6.googleusercontent.com/HGp04n7i20JE0FuhBh3EPnmXRbb2367jnOFWAkCiiWjAPheB-nQJbTy6m8RRNxkPRohUOUIK63hvdg6nx9NDSIaMsAbV2mQfhREiXl87)
 
 No eixo x temos a quantidade de buckets e no eixo y temos o tempo em milisegundos.
 
