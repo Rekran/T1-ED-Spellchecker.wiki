@@ -109,6 +109,7 @@ como podemos ver pelo e pelos números apresentados a **quadratic** é bem super
 
 ## Referências:
 
+Slides do Professor CHRISTIAN
 
 [Linear probing(wikipedia)](https://en.wikipedia.org/wiki/Linear_probing)
 
