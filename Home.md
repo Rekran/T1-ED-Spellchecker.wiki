@@ -12,7 +12,8 @@ Observe a implementação dela abaixo:
 Quando vamos inserir um novo elemento na nossa tabela depois de calcularmos o valor de hash para definir o local onde esse elemento vai ficar tiramos o mod (resto da divisão inteira)do valor de hash de acordo com a quantidade de buckets que a nossa tabela tem, por mais que nossa função de hash seja boa, por temos um número limitado de buckets dependendo da quantidade de itens que queremos inserir quase sempre vai gerar colisões ,ou seja, itens caindo no mesmo bucket, para tratarmos essas colisões temos várias maneiras.
 
 # **Tratamento de colisão**
- ## **Encadeamento (chaining)**
+
+## **Encadeamento (chaining)**
 
 Encadeamento é uma das maneiras mais simples de resolução de colisão. Com esse tratamento cada elemento da tabela de hash é uma lista encadeada. Para inserir um item na tabela basta inserir esse item na lista encadeada específica caso tenha colisão todos esses itens ficaram na mesma lista. Na hora de pesquisar basta ir na lista correspondente daquele item e olhar se ele está lá ou não.
 
@@ -28,7 +29,7 @@ Implementação da inserção e pesquisa usando encadeamento utilizando C++:
 
 **Pesquisa:**
 
-![](https://lh5.googleusercontent.com/BIwflkbCJl4zUy1a1dsWnxhPEZMEfdZqDJ7QpwgbRI_tqILcRlU3bAqAhHHdbZZb_78HrlDKL5RbuIc7XDld7HHu4HoaiBBoeetRO7qf310q0XvH63iYZzbWqlqzUiB1PNggihAj)
+![](https://lh5.googleusercontent.com/26CfSA5XEuGKecuioYpCkODi1UfBZpmVwcDmQ-GnXzTcRoa84TpjGQwMpYk4twHzwu_F9xhhU4oG8Lj8Xscw8wNoHRrVf67Av3IgLNr3)
 
 A parte da implementação da lista encadeada e de todo resto pode ser encontrada [aqui](https://github.com/Rekran/T1-ED-Spellchecker/tree/master/Chaining).
 
@@ -64,7 +65,7 @@ Implementação da inserção e pesquisa usando linear probing usando C++:
 
 **Pesquisa:**
 
-![](https://lh6.googleusercontent.com/o3enkxODr1fiuwUkM1fTti30Nwwrbe6tso6ov-trMDmrgI_9rV2iGKJu7PJbjZqykUpG32XY2tXOLLAJ-abfK42x7ot1xWQX2Ew9Ouca)
+![](https://lh5.googleusercontent.com/UXmqqilIxqWaMgn8TpCkiztG4HeQgcv9s-Eed2mTyarHrB9QUnX3Q0J0Rw6ur4LwVxrvgIswA5z9YSqTw0lv_dME9entblWl3ICkq_B1)
 
 Todo o resto da implementação pode ser encontrado [aqui](https://github.com/Rekran/T1-ED-Spellchecker/tree/master/Linear-Probing).
 
