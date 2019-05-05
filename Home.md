@@ -16,7 +16,7 @@ Quando vamos inserir um novo elemento na nossa tabela depois de calcularmos o va
 
 Encadeamento é uma das maneiras mais simples de resolução de colisão. Com esse tratamento cada elemento da tabela de hash é uma lista encadeada. Para inserir um item na tabela basta inserir esse item na lista encadeada específica caso tenha colisão todos esses itens ficaram na mesma lista. Na hora de pesquisar basta ir na lista correspondente daquele item e olhar se ele está lá ou não.
 
-![](https://lh6.googleusercontent.com/1QunzKIJ6gllzbfyh99nw0y05SrE7CDVhcDzOiCwyEk0tCUZ4oQCHtm_RnsRbcFmPBDz4RxGhd7cdBPRVR_JXb-5LVAPlaF1VgRC1l8)
+![](https://lh6.googleusercontent.com/HGp04n7i20JE0FuhBh3EPnmXRbb2367jnOFWAkCiiWjAPheB-nQJbTy6m8RRNxkPRohUOUIK63hvdg6nx9NDSIaMsAbV2mQfhREiXl87)
 
 O custo de inserção é sempre contínuo pois basta definir o valor de hash e dar um prepend neste item na lista, já o custo de pesquisa varia com a função de hash utilizada, se ele distribui bem ou não os itens, e com a quantidade de buckets. Se tivermos uma boa função de hash a pesquisa terá uma tempo de O(M/N)  onde M é a quantidade de itens inseridos, N é a quantidade de buckets. 
 
