@@ -1,9 +1,8 @@
 Trabalho desenvolvido por:
 
-Arthur Ricardo Ribeiro Lopes Matrícula: **20170033039**
+Vanessa Gabriele Lima Pessoa **Matrícula:** 20170159710
 
-Vanessa Gabriele Lima Pessoa Matrícula: **20170159710**
- 
+Arthur Ricardo Ribeiro Lopes **Matrícula:** 20170033039
 
 # **Introdução**
 Este trabalho tem como objetivo desenvolver uma spellchecker utilizando tabela hash.
