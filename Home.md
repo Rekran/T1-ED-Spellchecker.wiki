@@ -13,7 +13,7 @@ Uma função de hash tem como objetivo transformar o que vai ser guardado em um 
 
 Observe a implementação dela abaixo:
 
-![](https://lh3.googleusercontent.com/7NrrG1GQ-oz1SECaJ-66aeOjRu7DIq832O0r191YiYHwH3cXRGW04V49EGCRAjC_QSBgIutGDbYasPyBQ8zIyR8ijUNCBfdxHOHkp14a)
+![](https://lh4.googleusercontent.com/PkcSLfMRMQ6-3aNJm4TE5n-9TURWt1xoSHFWf1kt99a1qPGaFsmOoFd5JmZ0xBILDhuv5wpC_hnmuyW6GY20UnCB6dqwPSgtgt6mZOErw98SgbmKRfkUQy_DIQHdX0YfGsTvI2ID)
 
 Quando vamos inserir um novo elemento na nossa tabela depois de calcularmos o valor de hash para definir o local onde esse elemento vai ficar tiramos o mod (resto da divisão inteira)do valor de hash de acordo com a quantidade de buckets que a nossa tabela tem, por mais que nossa função de hash seja boa, por temos um número limitado de buckets dependendo da quantidade de itens que queremos inserir quase sempre vai gerar colisões ,ou seja, itens caindo no mesmo bucket, para tratarmos essas colisões temos várias maneiras.
 
@@ -23,7 +23,7 @@ Quando vamos inserir um novo elemento na nossa tabela depois de calcularmos o va
 
 Encadeamento é uma das maneiras mais simples de resolução de colisão. Com esse tratamento cada elemento da tabela de hash é uma lista encadeada. Para inserir um item na tabela basta inserir esse item na lista encadeada específica caso tenha colisão todos esses itens ficaram na mesma lista. Na hora de pesquisar basta ir na lista correspondente daquele item e olhar se ele está lá ou não.
 
-![](https://lh5.googleusercontent.com/P2E_XumQuneTz5wIrbiQLsNYCFy16YUWRPU_9p-YXSp_Qgc-awNqErHIqbOs4Fv2QS1EaNib2xVyWUHG6AYfUUpH4Dy4iaVu8T9x_kg)
+![](https://lh4.googleusercontent.com/enBaL0CfVRKYs7LHbLmymr-D__rBKQIQnucOfh7OPY6Y4VPmN2pTxKy0_X_II3KrGIo0hjgXxOxs2KS_DTwe_hXrvjBKkeLZSf6fxzM)
 
 O custo de inserção é sempre contínuo pois basta definir o valor de hash e dar um prepend neste item na lista, já o custo de pesquisa varia com a função de hash utilizada, se ele distribui bem ou não os itens, e com a quantidade de buckets. Se tivermos uma boa função de hash a pesquisa terá uma tempo de O(M/N)  onde M é a quantidade de itens inseridos, N é a quantidade de buckets. 
 
@@ -35,13 +35,13 @@ Implementação da inserção e pesquisa usando encadeamento utilizando C++:
 
 **Pesquisa:**
 
-![](https://lh5.googleusercontent.com/26CfSA5XEuGKecuioYpCkODi1UfBZpmVwcDmQ-GnXzTcRoa84TpjGQwMpYk4twHzwu_F9xhhU4oG8Lj8Xscw8wNoHRrVf67Av3IgLNr3)
+![](https://lh5.googleusercontent.com/BIwflkbCJl4zUy1a1dsWnxhPEZMEfdZqDJ7QpwgbRI_tqILcRlU3bAqAhHHdbZZb_78HrlDKL5RbuIc7XDld7HHu4HoaiBBoeetRO7qf310q0XvH63iYZzbWqlqzUiB1PNggihAj)
 
 A parte da implementação da lista encadeada e de todo resto pode ser encontrada [aqui](https://github.com/Rekran/T1-ED-Spellchecker/tree/master/Chaining).
 
 Usando o código acima para carregar o dicionário cedido pelo professor e checar um total de palavras variando a quantidade de buckets e contando apenas o tempo que levou para pesquisar as palavras os resultados foram os seguintes:
 
-![](https://lh6.googleusercontent.com/HGp04n7i20JE0FuhBh3EPnmXRbb2367jnOFWAkCiiWjAPheB-nQJbTy6m8RRNxkPRohUOUIK63hvdg6nx9NDSIaMsAbV2mQfhREiXl87)
+![](https://lh3.googleusercontent.com/EiyB9RIupISeSq86UcbFZCq-XgqFJmOXm6wI8a-Z40gpLztBkgyi7F1ld72dRecjHAVI7xSuTu3oFittCM1sFarcSZsSTPQmqJTTASIRIMqewp1gHfb91q_y1Ou1BIf-iDPx_0vq)
 
 No eixo x temos a quantidade de buckets e no eixo y temos o tempo em milisegundos.
 
@@ -71,7 +71,7 @@ Implementação da inserção e pesquisa usando linear probing usando C++:
 
 **Pesquisa:**
 
-![](https://lh5.googleusercontent.com/UXmqqilIxqWaMgn8TpCkiztG4HeQgcv9s-Eed2mTyarHrB9QUnX3Q0J0Rw6ur4LwVxrvgIswA5z9YSqTw0lv_dME9entblWl3ICkq_B1)
+![](https://lh4.googleusercontent.com/gjYvCDGPLsgWDp1RVC04MWHnYz7w9umzR3ceNvq_3nte-UoBt-WK5-WiW3VAZ0DSgx0s3hSlnzjgj4PhrHLc2BV25OAaEdzYwZXGnOyd5x4DgDqR7xp5o0AQa0LOw2Ow9IczjAC-)
 
 Todo o resto da implementação pode ser encontrado [aqui](https://github.com/Rekran/T1-ED-Spellchecker/tree/master/Linear-Probing).
 
