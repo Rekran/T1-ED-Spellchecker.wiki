@@ -73,7 +73,7 @@ Utilizando o dicionário cedido pelo professor que tem aproximadamente **308 mil
 
  Utilizando **310 mil buckets** é necessário **34000 ms** e o tempo estabiliza com **370 mil buckets** com um tempo de **29 ms**.
 
-##**Quadratic probing**
+## **Quadratic probing**
 
 O quadratic probing tem basicamente o mesmo funcionamento do Linear probing, mas agora o incremento é feito não mais de um em um e sim com  o quadrado do próximo valor de incremento.
 
@@ -109,6 +109,43 @@ Comparando a **quadratic** com a **linear** em relação ao tempo de pesquisa em
 
 como podemos ver pelo e pelos números apresentados a **quadratic** é bem superior a **linear** começando mais rápida e permanecendo assim com o aumento do número de buckets.
 
+# Extra
+
+Para a atividade extra do trabalho foi escolhida a linguagem **java** para ser implementado um **spellchecker** utilizando a tabela hash nativa da linguagem.
+
+### Implementação em Java
+
+Foi utilizado um HashMap para armazenar os dados do dicionário. HashMap trabalha com o conceito de Key- value, ou seja, cada elemento de sua lista possui uma chave e valor associado. Assim podemos realizar uma busca rápida através da chave, sem precisar percorrer toda a lista.
+A implementação de HashMap fornece desempenho em tempo constante para operações básicas get() e put(), assumindo que a função hash dispersa os elementos corretamente entre os buckets.
+A classe HashMap é equivalente a Hashtable, exceto que ela não está sincronizada e permite valores nulos.
+Observe a implementação do nosso código abaixo:
+
+![](https://lh4.googleusercontent.com/06WdeFRXWHTCRd2Cfe4H4WaklVxo2LwK9bVf7_7FuMcUaZDi0aH5-Hmr-F65XVMZ2zcEhauZYVNAvjaiT4hZ9rDtRMbE7TCz_KVhDcMC-65jCNZOf6Yyri-cvXrZfnNO23NBQ3bvTkalwoCh2Q)
+
+Adicionamos o arquivo dentro de um ArrayList de String, que implementa todas as operações de lista opcionais e permite todos os elementos, além de implementar a interface List, a classe ArrayList fornece métodos para manipular o tamanho da matriz que é usada internamente para armazenar a lista diferentemente de um array.
+
+![](https://lh6.googleusercontent.com/ItY2cIyTFyDqoXMpYjUD1jJzbmmiBv3XvXSO8N2NnEatSrVbtoG0CKB1FOoBj9i27jHbM7UXfAsmeCzzeUF1m5UfdpUKKnDxjSHPXm8T)
+
+Então percorremos todo o ArrayList e verificamos se cada elemento está no dicionário. Utilizamos o próprio valor de cada elemento como chave.
+
+![](https://lh4.googleusercontent.com/UtUiw2Vp0DIiGt3mAd9dLtdNKAT0apKHwbLsXr-CknoskLBpsJ4F_3N2Ygzxbhu2ZqeACs4U4Bju4tMmhAozkfZvYKan2aiRR_4aws5H)
+
+### Resultados:
+
+O dicionário utilizado foi o mesmo dado pelo professor, contendo 307855 palavras.
+O texto usado para comparar com o dicionário contem 83.763 palavras. 
+O tempo que levou para percorrer o HashMap sem exibir mensagem das palavras que falharam, analisando apenas o tempo que leva para percorrer todo o dicionário:
+
+![](https://lh3.googleusercontent.com/41OIqN4B1E0uLdFQZpFGD9tONA5vNyKU6KXJpmvAf7M9S2cmuTttb0USHQ7nYpQw1vuDFeKk_eyKqA-m73b_e2_HLEsbFtDL7kW-rq2bVGloAcfNH68_P1ag1RuGnLI0jHB0aj5CwQuHkMG8Yg)
+
+
+O tempo que levou para percorrer o HashMap exibindo mensagem das palavras que não foram encontradas no dicionário:
+
+![](https://lh5.googleusercontent.com/BFWrXVOHVlwHt2Un9xlSorVBh6kOtx3P5cnO4X8V8rHO-llZ0TkGWH7rpQFWsp369MiuTx_7yUHYXzqfgVoXtkPIu62qwVK5AV3-oOrN2yI9Pj8s0usng5YveoJiMkSEhNud5vtCvIzwWlOSEg)
+
+Pegando o melhor caso da implementação em **c++** e comparando com a implementação em java , a do **c++** é mais rápida com um tempo de **18 ms** contra um tempo de **94 ms** do **java** 5 vezes mais rápida, mas isso se deve ao fato que na implementação em **c++** foi utilizada um função de hash ótima para string , já no  HashMap() do **java ** é utilizado um função de hash mais geral, oque pode deixá-la mais lenta em alguns casos.
+
+
 ## Referências:
 
 Slides do Professor CHRISTIAN
@@ -118,4 +155,8 @@ Slides do Professor CHRISTIAN
 [Quadratic probing(wikipedia)](https://en.wikipedia.org/wiki/Quadratic_probing)
 
 [Hashing Introduction](https://www.geeksforgeeks.org/hashing-set-1-introduction/)
+
+[Oracle HashMap](https://docs.oracle.com/javase/8/docs/api/java/util/HashMap.html)
+
+[Oracle ArrayList](https://docs.oracle.com/javase/8/docs/api/java/util/ArrayList.html)
 
