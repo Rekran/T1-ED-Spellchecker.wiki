@@ -1,3 +1,10 @@
+Trabalho desenvolvido por:
+
+Arthur Ricardo Ribeiro Lopes Matrícula: **20170033039**
+
+Vanessa Gabriele Lima Pessoa Matrícula: **20170159710**
+ 
+
 # **Introdução**
 Este trabalho tem como objetivo desenvolver uma spellchecker utilizando tabela hash.
 O spell checker é um programa que testa as palavras de um texto contra um dicionário, se uma determinada palavra do texto é encontrada no dicionário, presume-se que ela está escrita corretamente.Se a palavra não é encontrada no dicionário, considera-se que ela esteja escrita de forma incorreta ou que o dicionário em questão ainda não a contém.
